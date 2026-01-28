@@ -1,0 +1,25 @@
+{
+  "name": "sqlserver-source",
+  "config": {
+    "connector.class": "io.debezium.connector.sqlserver.SqlServerConnector",
+    "tasks.max": "1",
+
+    "database.hostname": "sqlserver",
+    "database.port": "1433",
+    "database.user": "sa",
+    "database.password": "StrongPassword!123",
+    "database.names": "AppDb",
+
+    "database.encrypt": "false",
+    "database.trustServerCertificate": "true",
+
+    "topic.prefix": "dbserver",
+
+    "table.include.list": "dbo.Customers",
+    "snapshot.mode": "initial",
+    "include.schema.changes": "false",
+
+    "schema.history.internal.kafka.bootstrap.servers": "kafka:9092",
+    "schema.history.internal.kafka.topic": "_schemahistory.sqlserver"
+  }
+}
