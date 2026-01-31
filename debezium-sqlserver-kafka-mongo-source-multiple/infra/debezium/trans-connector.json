@@ -1,0 +1,22 @@
+{
+  "name": "sqlserver-trans-detail",
+  "config": {
+    "connector.class": "io.debezium.connector.sqlserver.SqlServerConnector",
+
+    "database.hostname": "sqlserver",
+    "database.port": "1433",
+    "database.user": "sa",
+    "database.password": "StrongPassw0rd!",
+
+    "database.names": "Sales",
+    "table.include.list": "dbo.TransDetail",
+
+    "topic.prefix": "sales",
+
+    "tombstones.on.delete": "true",
+    "include.schema.changes": "false",
+
+    "schema.history.internal.kafka.bootstrap.servers": "kafka:9092",
+    "schema.history.internal.kafka.topic": "schema-sales-trans-detail"
+  }
+}

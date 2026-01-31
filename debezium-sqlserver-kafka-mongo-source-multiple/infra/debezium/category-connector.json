@@ -1,0 +1,17 @@
+{
+  "name": "sqlserver-product",
+  "config": {
+    "connector.class": "io.debezium.connector.sqlserver.SqlServerConnector",
+    "database.hostname": "sqlserver",
+    "database.port": "1433",
+    "database.user": "sa",
+    "database.password": "Password123",
+    "database.names": "Common",
+    "table.include.list": "dbo.Product",
+    "topic.prefix": "common",
+    "tombstones.on.delete": "true",
+    "include.schema.changes": "false",
+    "schema.history.internal.kafka.bootstrap.servers": "kafka:9092",
+    "schema.history.internal.kafka.topic": "schema-common"
+  }
+}
